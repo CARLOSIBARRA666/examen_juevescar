@@ -1,12 +1,12 @@
 // ProductosAxios.jsx — RF-09
 import { useState, useEffect } from 'react'
-import axios from 'axios'                                   // para axios.isCancel
+import axios from 'axios'                                   // para axios
 
-import { apiDummy } from '../services/apiDummy.js'         // instancia con baseURL
+import { apiDummy } from '../services/apiDummy.js'         // instancia de axios
 import { useCarritoStore } from '../store/useCarritoStore.js'
 import { formatearPrecio } from '../utils/formato.js'
 
-// categorías que existen en DummyJSON
+// categorías
 const CATEGORIAS = [
   { valor: 'todas', texto: 'Todas' },
   { valor: 'groceries', texto: 'Mercado' },
@@ -20,25 +20,22 @@ function ProductosAxios() {
   const [productos, setProductos] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(null)
-  const [categoria, setCategoria] = useState('todas')     // estado del selector
+  const [categoria, setCategoria] = useState('todas')     
 
   const agregarProducto = useCarritoStore((state) => state.agregarProducto)
-
-  // se ejecuta al montar Y CADA VEZ QUE CAMBIA "categoria" -> re-consulta la API
   useEffect(() => {
     const controlador = new AbortController()
 
     const cargarProductos = async () => {
       try {
         setCargando(true)
-        // endpoint según categoría (DummyJSON por categoría)
         const endpoint = categoria === 'todas' ? '/products?limit=24' : `/products/category/${categoria}`
-        const respuesta = await apiDummy.get(endpoint, { signal: controlador.signal })  // .data automático
-        const normalizados = respuesta.data.products.map((p) => ({                      // DummyJSON: { products:[...] }
+        const respuesta = await apiDummy.get(endpoint, { signal: controlador.signal }) 
+        const normalizados = respuesta.data.products.map((p) => ({  
           id: `dj-${p.id}`,
           titulo: p.title,
           precio: p.price,
-          imagen: p.thumbnail,            // DummyJSON usa "thumbnail"
+          imagen: p.thumbnail,      //img
           categoria: p.category,
         }))
         setProductos(normalizados)

@@ -7,17 +7,16 @@ const URL_FAKESTORE = 'https://fakestoreapi.com/products'
 
 function ProductosFetch() {
   // ---- estados con useState ----
-  const [productos, setProductos] = useState([])    // datos de la API
-  const [cargando, setCargando] = useState(true)    // estado CARGANDO
-  const [error, setError] = useState(null)          // estado ERROR
-  const [busqueda, setBusqueda] = useState('')      // buscador por nombre
+  const [productos, setProductos] = useState([])    // DATOS DE API
+  const [cargando, setCargando] = useState(true)    //CARGANDO
+  const [error, setError] = useState(null)          //ERROR
+  const [busqueda, setBusqueda] = useState('')      
 
   const agregarProducto = useCarritoStore((state) => state.agregarProducto)
 
   //PEDIR DATOS
   useEffect(() => {
-    const controlador = new AbortController()       // para cancelar
-
+    const controlador = new AbortController()       //PARA CANCELAR
     const cargarProductos = async () => {
       try {
         setCargando(true)
