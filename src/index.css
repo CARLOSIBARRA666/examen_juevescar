@@ -1,13 +1,3 @@
-/* ============================================================
-   index.css — ESTILOS GLOBALES EN CSS PURO
-   - Todos los colores en HEXADECIMAL (#RRGGBB).
-   - Estados visuales: :hover, :active, :focus-visible, :disabled,
-     clases de estado (--activo, .active de NavLink) y estados de
-     la interfaz (cargando, error, vacío, éxito).
-   - Sin frameworks: Flexbox y Grid.
-   ============================================================ */
-
-/* ---------- 1. PALETA (variables con valores hexadecimales) ---------- */
 :root {
   --verde-900: #134E4A;
   --verde-700: #0F766E; /* color principal */
@@ -23,11 +13,10 @@
   --gris-300: #D1D5DB;
   --gris-100: #F3F4F6; /* fondo */
   --blanco: #FFFFFF;
-  --sombra: 0 4px 14px #0000001A; /* negro con 10% de opacidad (#RRGGBBAA) */
+  --sombra: 0 4px 14px #0000001A;
   --radio: 12px;
 }
 
-/* ---------- 2. RESET BÁSICO ---------- */
 *,
 *::before,
 *::after {
@@ -48,7 +37,6 @@ img {
   display: block;
 }
 
-/* Contenedor general: el footer siempre queda abajo */
 .app {
   min-height: 100vh;
   display: flex;
@@ -63,7 +51,7 @@ img {
   padding: 24px 16px;
 }
 
-/* ---------- 3. HEADER ---------- */
+/*HEADER */
 .header {
   background-color: var(--verde-700);
   color: var(--blanco);
@@ -105,13 +93,11 @@ img {
   transition: transform 0.2s, border-color 0.2s;
 }
 
-/* ESTADO hover: el botón crece y aparece un borde ámbar */
 .header__carrito:hover {
   transform: scale(1.08);
   border-color: var(--ambar-400);
 }
 
-/* Burbuja con el número de productos */
 .header__burbuja {
   position: absolute;
   top: -4px;
@@ -128,7 +114,7 @@ img {
   padding: 0 6px;
 }
 
-/* ---------- 4. NAVBAR (4 botones) ---------- */
+/*NAVBAR*/
 .navbar {
   background-color: var(--verde-900);
   display: flex;
@@ -149,18 +135,15 @@ img {
   transition: background-color 0.2s, color 0.2s;
 }
 
-/* ESTADO hover */
 .navbar__btn:hover {
   background-color: var(--verde-700);
   color: var(--blanco);
 }
 
-/* ESTADO active (mientras se presiona) */
 .navbar__btn:active {
   transform: scale(0.96);
 }
 
-/* ESTADO activo (ruta actual) — clase puesta desde React */
 .navbar__btn--activo {
   background-color: var(--ambar-400);
   color: var(--gris-900);
@@ -172,7 +155,7 @@ img {
   color: var(--gris-900);
 }
 
-/* ---------- 5. BOTONES GENERALES ---------- */
+/*BOTONES */
 .btn {
   border: none;
   border-radius: 8px;
@@ -211,12 +194,12 @@ img {
   color: var(--blanco);
 }
 
-/* ESTADO active: efecto de "presionado" */
+
 .btn:active {
   transform: scale(0.97);
 }
 
-/* ESTADO disabled: botón apagado y sin interacción */
+
 .btn:disabled {
   background-color: var(--gris-300);
   color: var(--gris-600);
@@ -224,7 +207,7 @@ img {
   transform: none;
 }
 
-/* ESTADO focus-visible: accesibilidad con teclado (Tab) */
+
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
@@ -233,7 +216,7 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- 6. SECTIONS ---------- */
+/*  */
 .seccion {
   background-color: var(--blanco);
   border-radius: var(--radio);
@@ -251,7 +234,6 @@ select:focus-visible {
   padding: 24px;
 }
 
-/* Pestañas (NavLink) para las rutas hijas */
 .pestanas {
   display: flex;
   gap: 4px;
@@ -273,13 +255,12 @@ select:focus-visible {
   color: var(--verde-700);
 }
 
-/* ESTADO activo: NavLink agrega la clase "active" automáticamente */
 .pestanas__item.active {
   color: var(--verde-700);
   border-bottom-color: var(--verde-700);
 }
 
-/* ---------- 7. INICIO ---------- */
+/* INICIO*/
 .inicio {
   text-align: center;
 }
@@ -324,7 +305,7 @@ select:focus-visible {
   padding: 0 16px;
 }
 
-/* ---------- 8. CATÁLOGO ---------- */
+/* CATALOGO */
 .catalogo__barra {
   display: flex;
   justify-content: space-between;
@@ -367,7 +348,6 @@ select:focus-visible {
   outline: none;
 }
 
-/* Grilla responsiva de productos con CSS Grid */
 .grilla {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -384,7 +364,6 @@ select:focus-visible {
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-/* ESTADO hover de la tarjeta: se eleva */
 .tarjeta:hover {
   transform: translateY(-4px);
   box-shadow: var(--sombra);
@@ -411,7 +390,7 @@ select:focus-visible {
 
 .tarjeta__titulo {
   font-size: 0.95rem;
-  flex: 1; /* empuja precio y botón hacia abajo */
+  flex: 1; 
 }
 
 .tarjeta__precio {
@@ -420,7 +399,6 @@ select:focus-visible {
   color: var(--verde-700);
 }
 
-/* ---------- 9. ESTADOS DE LA INTERFAZ ---------- */
 .estado {
   padding: 24px;
   text-align: center;
@@ -470,7 +448,7 @@ select:focus-visible {
   }
 }
 
-/* ---------- 10. CARRITO ---------- */
+/* CARRRITO */
 .carrito {
   list-style: none;
   display: flex;
@@ -538,7 +516,6 @@ select:focus-visible {
   font-weight: 700;
 }
 
-/* ---------- 11. RESUMEN ---------- */
 .resumen {
   max-width: 480px;
 }
@@ -575,7 +552,6 @@ select:focus-visible {
   margin-top: 20px;
 }
 
-/* ---------- 12. FOOTER ---------- */
 .footer {
   background-color: var(--gris-900);
   color: var(--gris-300);
@@ -597,7 +573,6 @@ select:focus-visible {
   font-size: 0.8rem;
 }
 
-/* ---------- 13. RESPONSIVE (pantallas pequeñas) ---------- */
 @media (max-width: 700px) {
   .header__lema {
     display: none;
@@ -612,7 +587,6 @@ select:focus-visible {
   }
 }
 
-/* --- RF-02/RF-04 extras (re-agregado tras copiar market CSS) --- */
 .header { position: sticky; top: 0; z-index: 100; }
 .footer { position: sticky; bottom: 0; z-index: 100; }
 .footer__aprendiz { margin-top: 4px; font-size: 0.85rem; }
