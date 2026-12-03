@@ -1,4 +1,4 @@
-// Resumen.jsx — MI PEDIDO: ver el VALOR TOTAL antes de confirmar. Ruta /compras/resumen
+// resumen
 import { useState, useEffect } from 'react'
 import { useCarritoStore } from '../store/useCarritoStore.js'
 import { formatearPrecio } from '../utils/formato.js'
