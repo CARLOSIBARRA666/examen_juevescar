@@ -1,50 +1,49 @@
-import { useNavigate } from 'react-router-dom';
+// PAGINA DE BIENVENIDA
+import { useNavigate } from 'react-router-dom'
 
-import bannerCatalogo from '../assets/banner-catalogo.svg';
-import bannerCompras from '../assets/banner-compras.svg';
+import bannerCatalogo from '../assets/banner-catalogo.svg'  // imagen SECCIÓN 1 (Vitrina)
+import bannerCompras   from '../assets/banner-compras.svg'  // imagen SECCIÓN 2 (Mi canasta / Mi pedido)
 
 function Inicio() {
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
   return (
     <div className="inicio">
       <h2 className="inicio__titulo">Bienvenido a FrutiVALLE</h2>
       <p className="inicio__texto">
-        Explora productos reales traídos desde APIs libres, agrégalos a tu
-        carrito y revisa el resumen de tu compra.
+        Frutería y tienda de abarrotes en Cali, Valle del Cauca.
+        Explora productos reales, arma tu canasta y revisa el total antes de confirmar tu pedido.
       </p>
 
       <div className="inicio__tarjetas">
-        {/* Tarjeta de la Section 1 */}
+        {/* Tarjeta de la SECCIÓN 1 */}
         <article className="tarjeta-inicio">
-          <img src={bannerCatalogo} alt="Vista previa del catálogo" />
-          <h3>Catálogo</h3>
+          <img src={bannerCatalogo} alt="Vista previa de la vitrina de productos" />
+          <h3>Vitrina</h3>
           <p>Productos con fetch (FakeStoreAPI) y con Axios (DummyJSON).</p>
           <button
             type="button"
             className="btn btn--primario"
-            onClick={() => navigate('/catalogo')}
+            onClick={() => navigate('/catalogo')} 
           >
-            Ver catálogo
+            Ver vitrina
           </button>
         </article>
-
-        {/* Tarjeta de la Section 2 */}
         <article className="tarjeta-inicio">
-          <img src={bannerCompras} alt="Vista previa del carrito" />
-          <h3>Mis compras</h3>
-          <p>Carrito global con Zustand: agregar, sumar, restar y eliminar.</p>
+          <img src={bannerCompras} alt="Vista previa de mi canasta" />
+          <h3>Mi canasta</h3>
+          <p>Canasta global con Zustand: agregar, subir, bajar y quitar.</p>
           <button
             type="button"
             className="btn btn--secundario"
             onClick={() => navigate('/compras')}
           >
-            Ir al carrito
+            Ver mi canasta
           </button>
         </article>
       </div>
     </div>
-  );
+  )
 }
 
-export default Inicio;
+export default Inicio

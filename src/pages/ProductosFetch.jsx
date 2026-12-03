@@ -1,31 +1,32 @@
-// ProductosFetch.jsx — API con FETCH nativo -> FakeStoreAPI
 import { useState, useEffect } from 'react'
 
 import { useCarritoStore } from '../store/useCarritoStore.js'
 import { formatearPrecio } from '../utils/formato.js'
 
-const URL_FAKESTORE = 'https://fakestoreapi.com/products'
+const URL_FAKESTORE = 'https://fakestoreapi.com/products'  
 
 function ProductosFetch() {
-  const [productos, setProductos] = useState([])
-  const [cargando, setCargando] = useState(true)
-  const [error, setError] = useState(null)
-  const [busqueda, setBusqueda] = useState('')
+  // ---- estados con useState ----
+  const [productos, setProductos] = useState([])    // datos de la API
+  const [cargando, setCargando] = useState(true)    // estado CARGANDO
+  const [error, setError] = useState(null)          // estado ERROR
+  const [busqueda, setBusqueda] = useState('')      // buscador por nombre
 
   const agregarProducto = useCarritoStore((state) => state.agregarProducto)
 
+  //PEDIR DATOS
   useEffect(() => {
-    const controlador = new AbortController()
+    const controlador = new AbortController()       // para cancelar
 
     const cargarProductos = async () => {
       try {
         setCargando(true)
-        const respuesta = await fetch(URL_FAKESTORE, { signal: controlador.signal })
-        if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`) // fetch no lanza 404/500
-        const datos = await respuesta.json()
+        const respuesta = await fetch(URL_FAKESTORE, { signal: controlador.signal }) 
+        if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`)        
+        const datos = await respuesta.json()    
         const normalizados = datos.map((p) => ({
           id: `fs-${p.id}`,
-          titulo: p.title,
+          titulo: p.title,      
           precio: p.price,
           imagen: p.image,
           categoria: p.category,
@@ -40,11 +41,12 @@ function ProductosFetch() {
     }
 
     cargarProductos()
-    return () => controlador.abort()
-  }, [])
-
-  const productosFiltrados = productos.filter((p) => p.titulo.toLowerCase().includes(busqueda.toLowerCase()))
-
+    return () => controlador.abort()          
+  }, [])    
+  //BUSCADOR POR NOMBRE
+  const productosFiltrados = productos.filter((p) =>
+    p.titulo.toLowerCase().includes(busqueda.toLowerCase())
+  )
   if (cargando) {
     return (
       <div className="estado estado--cargando">

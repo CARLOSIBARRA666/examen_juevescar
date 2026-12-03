@@ -1,21 +1,12 @@
-import { NavLink, Outlet } from 'react-router-dom';
+//Seccion virtual
+import { NavLink, Outlet } from 'react-router-dom'
 
-import banner from '../assets/banner-catalogo.svg';
+import banner from '../assets/banner-catalogo.svg'
 
 function SectionCatalogo() {
   return (
     <section className="seccion">
-      {/* Imagen de la sección */}
-      <img
-        src={banner}
-        alt="Portada del catálogo con bolsas y CANASTA de compras"
-        className="seccion__banner"
-      />
-
-      {/* Rutas internas de la sección.
-          NavLink agrega automáticamente la clase "active" a la pestaña
-          de la ruta actual. "end" evita que /catalogo quede activo
-          cuando estamos en /catalogo/axios. */}
+      <img src={banner} alt="Portada de la vitrina con frutas y abarrotes" className="seccion__banner" />
       <div className="pestanas">
         <NavLink to="/catalogo" end className="pestanas__item">
           Cargados con fetch
@@ -25,12 +16,11 @@ function SectionCatalogo() {
         </NavLink>
       </div>
 
-      {/* Aquí aparece ProductosFetch o ProductosAxios */}
       <div className="seccion__contenido">
         <Outlet />
       </div>
     </section>
-  );
+  )
 }
 
-export default SectionCatalogo;
+export default SectionCatalogo
