@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import logo from '../assets/logo.svg'        //LOGO
+import logo from '../assets/imagenlogo.png'        //LOGO
 import { useCarritoStore } from '../store/useCarritoStore.js'
 
 const NOMBRE_TIENDA = 'FrutiVALLE'
