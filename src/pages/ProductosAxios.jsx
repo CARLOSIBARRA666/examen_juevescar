@@ -47,8 +47,8 @@ function ProductosAxios() {
     }
 
     cargarProductos()
-    return () => controlador.abort()      // limpieza: si la categoría cambia rápido, cancela la anterior
-  }, [categoria])                         // <- DEPENDENCIA: re-consultar al cambiar categoría
+    return () => controlador.abort()      
+  }, [categoria])                   
 
   return (
     <div>
