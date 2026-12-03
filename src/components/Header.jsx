@@ -1,61 +1,45 @@
-// ============================================================
-// Header.jsx — ENCABEZADO (componente estático)
-// Muestra logo, nombre de la tienda y un contador del carrito.
-//
-// Conceptos:
-//  - Importar una imagen local (Vite la procesa como URL).
-//  - Leer el estado GLOBAL de Zustand SIN props.
-//  - useEffect para un "efecto secundario": cambiar el título
-//    de la pestaña del navegador cada vez que cambia el carrito.
-// ============================================================
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+// Header.jsx — RF-01 + RF-02
+import { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 
-import logo from '../assets/logo.svg';
-import { useCarritoStore } from '../store/useCarritoStore.js';
+import logo from '../assets/logo.svg'        //LOGO
+import { useCarritoStore } from '../store/useCarritoStore.js'
+
+const NOMBRE_TIENDA = 'FrutiVALLE'
 
 function Header() {
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
-  // Selector de Zustand: calculamos el TOTAL de unidades del carrito.
-  // Devuelve un número, así el Header solo se vuelve a pintar
-  // cuando ese número cambia.
+  // CUANTAS UNIDADES LLEVA EL CLIENTE
   const totalUnidades = useCarritoStore((state) =>
-    state.productos.reduce((acumulado, p) => acumulado + p.cantidad, 0)
-  );
+    state.productos.reduce((acc, p) => acc + p.cantidad, 0)
+  )
 
-  // useEffect: se ejecuta después de pintar y cada vez que
-  // "totalUnidades" cambie (está en el arreglo de dependencias).
+  // TITULO DE LA APGINA
   useEffect(() => {
     document.title =
-      totalUnidades > 0 ? `(${totalUnidades}) Market SENA` : 'Market SENA';
-  }, [totalUnidades]);
-
+      totalUnidades > 0 ? `(${totalUnidades}) ${NOMBRE_TIENDA}` : NOMBRE_TIENDA
+  }, [totalUnidades]) 
   return (
-    <header className="header">
+    <header className="header">                       
+
       <div className="header__marca">
-        <img src={logo} alt="Logo de Market SENA" className="header__logo" />
-        <div>
-          <h1 className="header__titulo">Market SENA</h1>
-          <p className="header__lema">Tu mercado en línea hecho con React</p>
-        </div>
+        <img src={logo} alt={`Logo de ${NOMBRE_TIENDA}`} className="header__logo" />
+        <h1 className="header__titulo">{NOMBRE_TIENDA}</h1>
       </div>
 
-      {/* Botón del carrito: navega a /compras y muestra el contador */}
+      {/* BOTON INDICA CUANTAS UNIDADES LLEVA EL CLIENTE */}
       <button
         type="button"
         className="header__carrito"
         onClick={() => navigate('/compras')}
-        aria-label={`Ver carrito, ${totalUnidades} productos`}
+        aria-label={`Ver canasta, ${totalUnidades} unidades`}
       >
         🛒
-        {/* Solo mostramos la burbuja si hay productos */}
-        {totalUnidades > 0 && (
-          <span className="header__burbuja">{totalUnidades}</span>
-        )}
+        {totalUnidades > 0 && <span className="header__burbuja">{totalUnidades}</span>}
       </button>
     </header>
-  );
+  )
 }
 
-export default Header;
+export default Header
