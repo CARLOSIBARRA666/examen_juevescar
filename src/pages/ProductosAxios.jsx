@@ -1,8 +1,7 @@
-// ProductosAxios.jsx — RF-09
+//axios
 import { useState, useEffect } from 'react'
-import axios from 'axios'                                   // para axios
-
-import { apiDummy } from '../services/apiDummy.js'         // instancia de axios
+import axios from 'axios'                                   
+import { apiDummy } from '../services/apiDummy.js'         // axios
 import { useCarritoStore } from '../store/useCarritoStore.js'
 import { formatearPrecio } from '../utils/formato.js'
 
