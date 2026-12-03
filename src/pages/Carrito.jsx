@@ -1,4 +1,4 @@
-// Carrito.jsx — MI CANASTA (Zustand). Ruta /compras
+//carrito com
 import { useNavigate } from 'react-router-dom'
 import { useCarritoStore } from '../store/useCarritoStore.js'
 import { formatearPrecio } from '../utils/formato.js'

@@ -1,4 +1,3 @@
-// Header.jsx — RF-01 + RF-02
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 

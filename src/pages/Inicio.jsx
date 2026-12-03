@@ -1,8 +1,8 @@
 // PAGINA DE BIENVENIDA
 import { useNavigate } from 'react-router-dom'
 
-import bannerCatalogo from '../assets/banner-catalogo.svg'  // imagen SECCIÓN 1 (Vitrina)
-import bannerCompras   from '../assets/banner-compras.svg'  // imagen SECCIÓN 2 (Mi canasta / Mi pedido)
+import bannerCatalogo from '../assets/banner-catalogo.svg'  // imagen 
+import bannerCompras   from '../assets/banner-compras.svg'  // imagen 
 
 function Inicio() {
   const navigate = useNavigate()

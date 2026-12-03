@@ -1,4 +1,4 @@
-// NoEncontrado.jsx — 404 (path="*")
+//no encontradoss
 import { useNavigate } from 'react-router-dom'
 
 function NoEncontrado() {
